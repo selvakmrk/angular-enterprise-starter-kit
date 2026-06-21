@@ -42,3 +42,20 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# Playwright test output
+/playwright-report
+/test-results
+/blob-report
+/playwright/.cache
+
+# Environment & local config (never commit secrets)
+.env
+.env.*
+!.env.example
+*.local
+
+# Optional: editor swap / backup files
+*.swp
+*.swo
+*~
