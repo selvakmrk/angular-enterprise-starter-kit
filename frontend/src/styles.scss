@@ -1,1 +1,100 @@
-/* You can add global styles to this file, and also import other style files */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap');
+
+/* Theme variables per theme class */
+.theme-light {
+	--color-primary: #1565c0;
+	--color-accent: #00a896;
+	--color-warn: #ff7043;
+	--surface: #ffffff;
+	--background: #f5f7fb;
+	--text: #111827;
+}
+
+.theme-dark {
+	--color-primary: #90caf9;
+	--color-accent: #4db6ac;
+	--color-warn: #ff8a65;
+	--surface: #0b1220;
+	--background: #071023;
+	--text: #e6eef6;
+}
+
+html, body {
+	height: 100%;
+	font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+/* apply default theme class if none set */
+:root.theme-light, :root.theme-dark {}
+
+body {
+	background: var(--background);
+	color: var(--text);
+}
+
+.app-container {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.content-wrapper {
+	display: flex;
+	flex: 1 1 auto;
+}
+
+.main-content {
+	flex: 1 1 auto;
+	padding: 24px;
+}
+
+/* Header */
+.app-header {
+	box-shadow: none;
+	background: linear-gradient(90deg, var(--surface), rgba(255,255,255,0.02));
+	border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.app-title {
+	font-weight: 700;
+	margin-left: 8px;
+}
+.toolbar-actions a, .toolbar-actions button {
+	margin-left: 8px;
+}
+
+/* Sidebar */
+.app-sidebar {
+	width: 220px;
+	background: var(--surface);
+	border-right: 1px solid rgba(0,0,0,0.04);
+	padding-top: 16px;
+}
+
+/* Cards */
+mat-card {
+	border-radius: 8px;
+}
+
+/* Buttons */
+button.mat-raised-button {
+	box-shadow: none;
+}
+
+/* AG Grid theme adjustments */
+.ag-theme-alpine {
+	--ag-foreground-color: var(--text);
+	--ag-background-color: var(--surface);
+	--ag-odd-row-background-color: rgba(255,255,255,0.02);
+}
+
+/* Small utility */
+.spacer { flex: 1 1 auto; }
+
+/* Responsive */
+@media (max-width: 900px) {
+	.app-sidebar { display: none; }
+	.main-content { padding: 12px; }
+}
+
+/* End global theme */
+

@@ -1,0 +1,31 @@
+@if (isOpen && isMobile) {
+  <div class="sidebar-backdrop" (click)="closeSidebar()" aria-hidden="true"></div>
+}
+
+<aside class="app-sidebar" [class.open]="isOpen" [class.closed]="!isOpen" aria-label="Main navigation">
+  <nav>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/dashboard" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+      <a mat-list-item routerLink="/users" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Users</span>
+      </a>
+
+      @if (!isAuth()) {
+        <a mat-list-item routerLink="/login">
+          <mat-icon matListItemIcon>login</mat-icon>
+          <span matListItemTitle>Login</span>
+        </a>
+      }
+      @if (isAuth()) {
+        <a mat-list-item (click)="logout()">
+          <mat-icon matListItemIcon>logout</mat-icon>
+          <span matListItemTitle>Logout</span>
+        </a>
+      }
+    </mat-nav-list>
+  </nav>
+</aside>

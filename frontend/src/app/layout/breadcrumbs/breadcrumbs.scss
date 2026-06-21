@@ -1,0 +1,33 @@
+.breadcrumbs {
+  padding: 4px 0 12px;
+  font-size: 0.85rem;
+  color: var(--text);
+  opacity: 0.7;
+
+  ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    margin: 0;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  a {
+    color: var(--color-primary);
+    text-decoration: none;
+
+    &:hover { text-decoration: underline; }
+  }
+
+  .separator { opacity: 0.5; }
+
+  .active span { font-weight: 500; }
+}

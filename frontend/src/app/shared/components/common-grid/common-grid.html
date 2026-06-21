@@ -1,0 +1,11 @@
+<div class="common-grid-wrapper ag-theme-alpine">
+  <ag-grid-angular
+    style="width: 100%; height: 400px;"
+    [rowData]="rowData"
+    [columnDefs]="columnDefs"
+    rowSelection="single"
+    [pagination]="true"
+    [paginationPageSize]="pageSize"
+    (cellClicked)="onCellClicked($event)"
+  ></ag-grid-angular>
+</div>

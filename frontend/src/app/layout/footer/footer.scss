@@ -1,0 +1,11 @@
+.app-footer {
+  background: var(--surface);
+  color: var(--text);
+  padding: 12px 0;
+  border-top: 1px solid rgba(0,0,0,0.06);
+  text-align: center;
+}
+
+:root.theme-dark .app-footer {
+  border-top-color: rgba(255,255,255,0.06);
+}

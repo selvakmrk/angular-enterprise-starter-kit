@@ -1,0 +1,40 @@
+<div class="user-form">
+	<mat-card>
+		<mat-card-title>{{ isEdit ? 'Edit User' : 'Add User' }}</mat-card-title>
+		<mat-card-content>
+			<form [formGroup]="form" (ngSubmit)="save()">
+				<mat-form-field appearance="fill" class="full-width">
+					<mat-label>Name</mat-label>
+					<input matInput formControlName="name" />
+				</mat-form-field>
+
+				<mat-form-field appearance="fill" class="full-width">
+					<mat-label>Email</mat-label>
+					<input matInput formControlName="email" />
+				</mat-form-field>
+
+				<mat-form-field appearance="fill">
+					<mat-label>Role</mat-label>
+					<mat-select formControlName="role">
+						<mat-option value="Admin">Admin</mat-option>
+						<mat-option value="Manager">Manager</mat-option>
+						<mat-option value="User">User</mat-option>
+					</mat-select>
+				</mat-form-field>
+
+				<mat-form-field appearance="fill">
+					<mat-label>Status</mat-label>
+					<mat-select formControlName="status">
+						<mat-option value="Active">Active</mat-option>
+						<mat-option value="Inactive">Inactive</mat-option>
+					</mat-select>
+				</mat-form-field>
+
+				<div class="actions">
+					<button mat-raised-button color="primary" type="submit">Save</button>
+					<button mat-button type="button" (click)="cancel()">Cancel</button>
+				</div>
+			</form>
+		</mat-card-content>
+	</mat-card>
+</div>

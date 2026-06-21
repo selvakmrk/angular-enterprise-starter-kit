@@ -1,0 +1,31 @@
+<mat-toolbar color="primary" class="app-header">
+  <div class="toolbar-left">
+    <button mat-icon-button aria-label="Toggle navigation menu" (click)="toggleSidebar()">
+      <mat-icon>menu</mat-icon>
+    </button>
+    <span class="app-title">Enterprise Starter</span>
+  </div>
+
+  <span class="spacer"></span>
+
+  <nav class="toolbar-actions" aria-label="Header navigation">
+    <a mat-button routerLink="/dashboard">Dashboard</a>
+    <a mat-button routerLink="/users">Users</a>
+
+    @if (!isAuth()) {
+      <a mat-button routerLink="/login">Login</a>
+    }
+    @if (isAuth()) {
+      <button mat-button (click)="logout()">Logout</button>
+    }
+
+    <button
+      mat-icon-button
+      (click)="toggleTheme()"
+      [attr.aria-pressed]="isDark()"
+      [attr.aria-label]="isDark() ? 'Switch to light mode' : 'Switch to dark mode'"
+    >
+      <mat-icon>{{ isDark() ? 'dark_mode' : 'light_mode' }}</mat-icon>
+    </button>
+  </nav>
+</mat-toolbar>

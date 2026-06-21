@@ -1,0 +1,17 @@
+<div class="dashboard">
+  <mat-grid-list cols="4" rowHeight="160px" gutterSize="16px">
+    @for (stat of stats; track stat.label) {
+      <mat-grid-tile>
+        <mat-card class="stat-card {{ stat.cssClass }}">
+          <mat-card-header>
+            <mat-icon>{{ stat.icon }}</mat-icon>
+            <mat-card-title>{{ stat.label }}</mat-card-title>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="value">{{ stat.value() }}</div>
+          </mat-card-content>
+        </mat-card>
+      </mat-grid-tile>
+    }
+  </mat-grid-list>
+</div>

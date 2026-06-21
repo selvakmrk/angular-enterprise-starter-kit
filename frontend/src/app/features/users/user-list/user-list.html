@@ -1,0 +1,28 @@
+<div class="user-list-page">
+  <div class="toolbar">
+    <button mat-raised-button color="primary" (click)="addUser()">
+      <mat-icon>person_add</mat-icon>
+      Add User
+    </button>
+
+    <span class="spacer"></span>
+
+    <button mat-stroked-button (click)="exportCsv()">
+      <mat-icon>file_download</mat-icon>
+      Export CSV
+    </button>
+  </div>
+
+  <div class="grid-wrapper ag-theme-alpine">
+    <ag-grid-angular
+      style="width: 100%; height: 560px;"
+      [rowData]="rowData"
+      [columnDefs]="columnDefs"
+      rowSelection="single"
+      [pagination]="true"
+      [paginationPageSize]="10"
+      (gridReady)="onGridReady($event)"
+      (cellClicked)="onCellClicked($event)"
+    ></ag-grid-angular>
+  </div>
+</div>

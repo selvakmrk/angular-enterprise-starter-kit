@@ -1,0 +1,13 @@
+<mat-form-field appearance="outline" class="date-picker-field">
+  <mat-label>{{ label }}</mat-label>
+  <input
+    matInput
+    [matDatepicker]="picker"
+    [placeholder]="placeholder"
+    [ngModel]="value"
+    [disabled]="isDisabled"
+    (ngModelChange)="onValueChange($event)"
+  />
+  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+</mat-form-field>
