@@ -1,4 +1,9 @@
 const mongoose = require('mongoose');
+const dns = require('dns');
+
+// Force Node.js to use Google DNS for SRV lookups.
+// ISP DNS servers often block or fail to resolve MongoDB Atlas SRV records.
+dns.setServers(['8.8.8.8', '8.8.4.4', '1.1.1.1']);
 
 const connectDB = async () => {
   const uri = process.env.MONGO_URI;
@@ -14,15 +19,15 @@ const connectDB = async () => {
 
   try {
     await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 10000, // fail fast after 10 s
+      serverSelectionTimeoutMS: 10000,
       socketTimeoutMS: 45000,
+      family: 4, // force IPv4 — avoids IPv6 resolution issues on some networks
     });
 
     console.log(`✅  MongoDB connected: ${mongoose.connection.host}`);
   } catch (error) {
     console.error('❌  MongoDB connection failed:', error.message);
 
-    // Common causes hint
     if (error.message.includes('bad auth') || error.message.includes('Authentication failed')) {
       console.error('   → Wrong username or password in MONGO_URI');
     } else if (error.message.includes('ENOTFOUND') || error.message.includes('querySrv')) {
@@ -30,7 +35,7 @@ const connectDB = async () => {
     } else if (error.message.includes('IP') || error.message.includes('whitelist')) {
       console.error('   → Your IP is not whitelisted in Atlas Network Access');
     } else if (error.message.includes('Server selection timed out')) {
-      console.error('   → Atlas cluster may be paused, or IP is not whitelisted');
+      console.error('   → Atlas cluster may be paused, or your IP is not whitelisted');
     }
 
     process.exit(1);
