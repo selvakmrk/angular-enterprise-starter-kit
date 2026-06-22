@@ -1,3 +1,5 @@
+'use strict';
+
 require('dotenv').config();
 
 const express = require('express');
@@ -6,66 +8,58 @@ const helmet = require('helmet');
 const morgan = require('morgan');
 
 const connectDB = require('./config/db');
-
+const corsOptions = require('./config/cors.config');
+const { errorHandler } = require('./middleware/error.middleware');
 const authRoutes = require('./routes/auth.routes');
 const userRoutes = require('./routes/user.routes');
 
 const app = express();
 
-/**
- * Database Connection
- */
-connectDB();
-
-/**
- * Middleware
- */
-app.use(cors());
-
+// ── Security ───────────────────────────────────────────────────────────────
 app.use(helmet());
+app.use(cors(corsOptions));
 
-app.use(morgan('dev'));
+// ── Logging ────────────────────────────────────────────────────────────────
+if (process.env.NODE_ENV !== 'test') {
+  app.use(morgan('dev'));
+}
 
-app.use(express.json());
-
+// ── Body parsing ───────────────────────────────────────────────────────────
+app.use(express.json({ limit: '10kb' }));
 app.use(express.urlencoded({ extended: true }));
 
-/**
- * Health Check
- */
-app.get('/api/health', (req, res) => {
-  res.status(200).json({
+// ── Health check ───────────────────────────────────────────────────────────
+app.get('/api/health', (_req, res) => {
+  res.json({
     success: true,
-    message: 'API Running Successfully'
+    message: 'API is running',
+    environment: process.env.NODE_ENV || 'development',
+    timestamp: new Date().toISOString(),
   });
 });
 
-/**
- * Routes
- */
-app.use('/api/auth', authRoutes);
-
+// ── API Routes ─────────────────────────────────────────────────────────────
+app.use('/api/auth',  authRoutes);
 app.use('/api/users', userRoutes);
 
-/**
- * Global Error Handler
- */
-app.use((err, req, res, next) => {
-  console.error(err);
-
-  res.status(500).json({
-    success: false,
-    message: 'Internal Server Error'
-  });
+// ── 404 handler ────────────────────────────────────────────────────────────
+app.use((_req, res) => {
+  res.status(404).json({ success: false, message: 'Route not found' });
 });
 
-/**
- * Server
- */
+// ── Central error handler ──────────────────────────────────────────────────
+app.use(errorHandler);
+
+// ── Start: connect DB first, then listen ──────────────────────────────────
 const PORT = process.env.PORT || 3000;
 
-app.listen(PORT, () => {
-  console.log(
-    `Server running on port ${PORT}`
-  );
-});
+const start = async () => {
+  await connectDB();
+  app.listen(PORT, () => {
+    console.log(`🚀  Server running on http://localhost:${PORT}`);
+  });
+};
+
+start();
+
+module.exports = app; // exported for testing

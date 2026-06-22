@@ -1,32 +1,27 @@
-const express = require('express');
+'use strict';
 
-const router = express.Router();
+const { Router } = require('express');
+const { register, login, getMe } = require('../controllers/auth.controller');
+const { protect } = require('../middleware/auth.middleware');
+const { validate } = require('../middleware/validate.middleware');
 
-router.post('/login', (req, res) => {
+const router = Router();
 
-  const { email, password } = req.body;
+// POST /api/auth/register
+router.post(
+  '/register',
+  validate(['firstName', 'lastName', 'email', 'password']),
+  register
+);
 
-  if (
-    email === 'admin@test.com' &&
-    password === 'admin123'
-  ) {
+// POST /api/auth/login
+router.post(
+  '/login',
+  validate(['email', 'password']),
+  login
+);
 
-    return res.json({
-      success: true,
-      token: 'sample-jwt-token',
-      user: {
-        id: 1,
-        name: 'Admin User',
-        role: 'ADMIN'
-      }
-    });
-  }
-
-  return res.status(401).json({
-    success: false,
-    message: 'Invalid Credentials'
-  });
-
-});
+// GET /api/auth/me  — returns the current logged-in user
+router.get('/me', protect, getMe);
 
 module.exports = router;
